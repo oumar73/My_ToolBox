@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Historique | ToolBox{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'ai_writing/css/generateur_contenu.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="history-page">
+    <header class="history-header">
+        <p class="writing-eyebrow">Historique</p>
+        <h1>Mes contenus sauvegardés</h1>
+        <p>Retrouvez ici les générations que vous avez enregistrées dans votre espace personnel.</p>
+        <div class="history-header-actions">
+            <button type="button" class="history-back-button" onclick="window.history.back()">
+                Retour au générateur
+            </button>
+        </div>
+    </header>
+
+    {% if generations %}
+    <div class="history-list" id="history-list">
+        {% for generation in generations %}
+        <article class="history-item">
+            <div class="history-grid">
+                <div class="history-meta">
+                    <span class="history-label">Catégorie</span>
+                    <p>{{ generation.category.name }}</p>
+                </div>
+                <div class="history-meta">
+                    <span class="history-label">Type</span>
+                    <p>{{ generation.content_type.name }}</p>
+                </div>
+                <div class="history-meta">
+                    <span class="history-label">Ton</span>
+                    <p>{{ generation.tone.name }}</p>
+                </div>
+                <div class="history-meta">
+                    <span class="history-label">Mots</span>
+                    <p>{{ generation.max_words }}</p>
+                </div>
+                <div class="history-meta">
+                    <span class="history-label">Date</span>
+                    <p>{{ generation.created_at|date:"d/m/Y H:i" }}</p>
+                </div>
+            </div>
+
+            <div class="history-summary">
+                <strong>Instructions</strong>
+                <p>{{ generation.instructions }}</p>
+            </div>
+
+            <details class="history-details">
+                <summary>Voir le contenu généré par l'IA</summary>
+                <div class="history-content">
+                    <div class="history-rendered-content">{{ generation.result_ai }}</div>
+                    <button class="history-copy-button" type="button">
+                        Copier le contenu
+                    </button>
+                </div>
+            </details>
+
+            <form class="history-delete-form" method="post"
+                action="{% url 'delete_generation' generation.id %}">
+                {% csrf_token %}
+                <button class="history-delete-button" type="button">
+                    Supprimer de l'historique
+                </button>
+                <div class="history-delete-confirmation" style="display: none;">
+                    <span>Êtes-vous sûr de vouloir supprimer cette sauvegarde ?</span>
+                    <button class="history-confirm-button" type="submit">Oui</button>
+                    <button class="history-cancel-button" type="button">Non</button>
+                </div>
+            </form>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="history-empty" id="history-empty" hidden>
+        Aucun contenu sauvegardé pour le moment. Lancez une génération puis enregistrez-la pour la voir ici.
+    </div>
+    {% else %}
+    <div class="history-empty" id="history-empty">
+        Aucun contenu sauvegardé pour le moment. Lancez une génération puis enregistrez-la pour la voir ici.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const historyList = document.querySelector('#history-list');
+        const historyEmpty = document.querySelector('#history-empty');
+
+        function updateHistoryEmptyState() {
+            const hasItems = historyList && historyList.querySelector('.history-item');
+            if (historyList) {
+                historyList.hidden = !hasItems;
+            }
+            if (historyEmpty) {
+                historyEmpty.hidden = Boolean(hasItems);
+            }
+        }
+
+        document.querySelectorAll('.history-rendered-content').forEach(function (content) {
+            content.innerHTML = marked.parse(content.textContent || '');
+        });
+
+        document.querySelectorAll('.history-copy-button').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const content = button.previousElementSibling;
+                navigator.clipboard.writeText(content.innerText).then(function () {
+                    const originalText = button.textContent;
+                    button.textContent = 'Copié !';
+                    window.setTimeout(function () {
+                        button.textContent = originalText;
+                    }, 1200);
+                }).catch(function () {
+                    button.textContent = 'Erreur';
+                    window.setTimeout(function () {
+                        button.textContent = 'Copier le contenu';
+                    }, 1200);
+                });
+            });
+        });
+
+        document.querySelectorAll('.history-delete-form').forEach(function (form) {
+            const deleteButton = form.querySelector('.history-delete-button');
+            const div_confirmation = form.querySelector('.history-delete-confirmation');
+            const cancelButton = form.querySelector('.history-cancel-button');
+            const confirmButton = form.querySelector('.history-confirm-button');
+            const elem_historique_generateur_content = form.closest('.history-item');
+            const deleteError = form.querySelector('.history-delete-error');
+
+            deleteButton.addEventListener('click', function () {
+                div_confirmation.style.display = 'block';
+                deleteButton.hidden = true;
+            });
+
+            cancelButton.addEventListener('click', function () {
+                div_confirmation.style.display = 'none';
+                deleteButton.hidden = false;
+
+            });
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                confirmButton.disabled = true;
+                cancelButton.disabled = true;
+                deleteError.hidden = true;
+                deleteError.textContent = '';
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': form.querySelector('[name=csrfmiddlewaretoken]').value,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('La suppression a échoué.');
+                    }
+
+                    elem_historique_generateur_content.remove();
+                    updateHistoryEmptyState();
+                } catch (error) {
+                    confirmButton.disabled = false;
+                    cancelButton.disabled = false;
+                    deleteError.textContent = error.message;
+                    deleteError.hidden = false;
+                }
+            });
+        });
+
+        updateHistoryEmptyState();
+    });
+</script>
+{% endblock %}

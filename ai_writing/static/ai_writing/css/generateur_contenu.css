@@ -1,0 +1,563 @@
+/*
+    Structure principale de la page du générateur de contenu.
+    Cette section définit la largeur de la page, l'en-tête et
+    la mise en page des panneaux de formulaire et de résultat.
+*/
+.writing-page {
+    width: min(100%, 1120px);
+    margin: 0 auto;
+}
+
+/* En-tête de la page générateur. */
+.writing-header {
+    max-width: 720px;
+}
+
+/*
+    Bouton d’accès rapide vers l’historique.
+    Ce style le rend visible, lisible et immédiatement compréhensible,
+    sans qu’il soit nécessaire de chercher dans la page.
+*/
+.writing-header-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 18px;
+}
+
+.history-link-button,
+.history-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--account-blue);
+    font-size: 0.96rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.history-link-button {
+    color: #fff;
+    background: linear-gradient(135deg, var(--account-blue), var(--account-blue-dark));
+    box-shadow: 0 10px 20px rgba(31, 73, 168, 0.2);
+}
+
+.history-link-button:hover,
+.history-back-button:hover {
+    transform: translateY(-1px);
+}
+
+/*
+    Bouton de retour au générateur.
+    Il reprend le même principe visuel, avec un contraste plus doux
+    pour signaler qu’il s’agit d’une action de navigation de retour.
+*/
+.history-back-button {
+    color: var(--account-blue-dark);
+    background: #fff;
+    border-color: #d9e3f7;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+    margin-top: 18px;
+}
+
+.writing-eyebrow,
+.panel-kicker {
+    margin: 0 0 10px;
+    color: var(--account-blue);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.writing-header h1 {
+    margin: 0 0 16px;
+    color: var(--account-ink);
+    font-size: clamp(2rem, 4vw, 3.7rem);
+    line-height: 1.08;
+}
+
+.writing-header>p:last-child {
+    margin: 0;
+    color: var(--account-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/*
+    Deux colonnes principales : panneau de formulaire et panneau de résultat.
+    Les blocs sont structurés visuellement avec des cartes blanches,
+    des bordures et des espacements cohérents.
+*/
+.writing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 52px;
+}
+
+.writing-panel,
+.result-panel {
+    padding: 26px;
+    border: 1px solid var(--account-line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.result-panel {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    background: var(--account-soft);
+}
+
+.panel-heading {
+    margin-bottom: 24px;
+}
+
+.panel-kicker {
+    margin-bottom: 7px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    color: var(--account-ink);
+    font-size: 1.35rem;
+}
+
+/*
+    Formulaire de génération : champs, labels, contrôles et états d'erreur.
+    Cette partie définit la lisibilité et la cohérence visuelle du formulaire.
+*/
+.generation-form {
+    display: grid;
+    gap: 18px;
+}
+
+.form-field {
+    display: grid;
+    gap: 7px;
+}
+
+.form-field label {
+    color: var(--account-ink);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #cfd7e6;
+    border-radius: 8px;
+    color: var(--account-ink);
+    background: #fff;
+    resize: none;
+}
+
+.form-control:focus {
+    border-color: var(--account-blue);
+    outline: 3px solid var(--account-blue-wash);
+}
+
+.form-field small {
+    color: var(--account-muted);
+    font-size: .8rem;
+    line-height: 1.4;
+}
+
+.form-field ul.errorlist {
+    margin: 0;
+    padding: 0;
+    color: #b42318;
+    font-size: .82rem;
+    list-style: none;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.primary-button {
+    margin-top: 4px;
+    border: 0;
+    color: #fff;
+    background: var(--account-blue);
+}
+
+.primary-button:hover {
+    background: var(--account-blue-dark);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+    cursor: wait;
+}
+
+.result-heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.result-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: .78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.result-status-icon {
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    border-radius: 50%;
+    color: currentColor;
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+.result-status--pending {
+    color: var(--account-muted);
+    background: #fff;
+    border-color: var(--account-line);
+}
+
+.result-status--pending .result-status-icon {
+    background: #eef1f6;
+}
+
+.result-status--processing {
+    color: #8a5a00;
+    background: #fff8e6;
+    border-color: #f2d58c;
+}
+
+.result-status--processing .result-status-icon {
+    background: #f2d58c;
+    animation: result-status-pulse 1.2s ease-in-out infinite;
+}
+
+.result-status--success {
+    color: #176b46;
+    background: #eaf8f0;
+    border-color: #a8dfbf;
+}
+
+.result-status--success .result-status-icon {
+    background: #a8dfbf;
+}
+
+.result-status--error {
+    color: #9b2c2c;
+    background: #fff1f1;
+    border-color: #efb4b4;
+}
+
+.result-status--error .result-status-icon {
+    background: #efb4b4;
+}
+
+@keyframes result-status-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .45;
+    }
+}
+
+/*
+    Zone de résultat et actions associées.
+    Elles consistent à afficher le contenu IA et à proposer des actions
+    rapides comme copier, régénérer ou sauvegarder.
+*/
+.result-output {
+    flex: 1;
+    display: block;
+    width: 100%;
+    max-height: 510px;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 14px;
+    border: 1px solid var(--account-line);
+    border-radius: 8px;
+    color: var(--account-ink);
+    background: #fff;
+    font: inherit;
+    line-height: 1.6;
+    /* border: 1px solid red; */
+}
+
+.result-output> :first-child,
+.history-rendered-content> :first-child {
+    margin-top: 0;
+}
+
+.result-output> :last-child,
+.history-rendered-content> :last-child {
+    margin-bottom: 0;
+}
+
+.result-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.secondary-button {
+    border: 1px solid var(--account-line);
+    color: var(--account-blue-dark);
+    background: #fff;
+}
+
+.secondary-button:disabled {
+    opacity: .55;
+}
+
+/*
+    Historique des contenus sauvegardés.
+    Chaque élément est présenté sous forme de carte avec ses attributs,
+    un résumé et un détail masqué pour le contenu IA.
+*/
+.history-page {
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.history-header {
+    margin-bottom: 28px;
+}
+
+.history-header h1 {
+    margin: 0 0 12px;
+    color: var(--account-ink);
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.history-header p {
+    margin: 0;
+    color: var(--account-muted);
+    line-height: 1.6;
+}
+
+.history-list {
+    display: grid;
+    gap: 18px;
+}
+
+.history-item {
+    padding: 22px 20px;
+    border: 1px solid var(--account-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.history-meta {
+    padding: 12px 14px;
+    border: 1px solid #edf1f7;
+    border-radius: 10px;
+    background: var(--account-soft);
+}
+
+.history-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--account-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.history-meta p {
+    margin: 0;
+    color: var(--account-ink);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.history-summary {
+    margin-bottom: 16px;
+}
+
+.history-summary strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--account-ink);
+}
+
+.history-summary p {
+    margin: 0;
+    color: var(--account-muted);
+    line-height: 1.6;
+}
+
+.history-details {
+    margin-bottom: 14px;
+}
+
+.history-details summary {
+    cursor: pointer;
+    color: var(--account-blue-dark);
+    font-weight: 700;
+}
+
+.history-content {
+    margin-top: 12px;
+    padding: 18px 16px;
+    border: 1px solid var(--account-line);
+    border-radius: 10px;
+    background: var(--account-soft);
+}
+
+.history-rendered-content {
+    margin: 0 0 14px;
+    color: var(--account-ink);
+    line-height: 1.7;
+}
+
+.history-rendered-content p {
+    white-space: pre-wrap;
+}
+
+.history-copy-button,
+.history-delete-button {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.history-copy-button {
+    border: 1px solid var(--account-line);
+    color: var(--account-blue-dark);
+    background: #fff;
+}
+
+.history-delete-button {
+    border: 1px solid #f0c5c5;
+    color: #9b2c2c;
+    background: #fff5f5;
+}
+
+.history-delete-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.history-delete-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-delete-confirmation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--account-muted);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.history-confirm-button,
+.history-cancel-button {
+    padding: 10px 14px;
+    border: 1px solid var(--account-line);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.history-confirm-button {
+    color: #fff;
+    background: #9b2c2c;
+}
+
+.history-cancel-button {
+    color: var(--account-blue-dark);
+    background: #fff;
+}
+
+.history-delete-error {
+    flex-basis: 100%;
+    color: #9b2c2c;
+    font-size: .82rem;
+}
+
+.history-confirm-button:disabled,
+.history-cancel-button:disabled {
+    cursor: wait;
+    opacity: .6;
+}
+
+.history-empty {
+    padding: 26px;
+    border: 1px dashed var(--account-line);
+    border-radius: 12px;
+    color: var(--account-muted);
+    background: #fff;
+}
+
+@media (max-width:1300px) {
+    .panel-heading {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .result-actions {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 1000px) {
+    .writing-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .result-panel {
+        min-height: 500px;
+    }
+
+}
+
+@media (max-width: 750px) {
+    .writing-layout {
+        margin-top: 38px;
+    }
+
+    .writing-panel,
+    .result-panel {
+        padding: 20px;
+    }
+}

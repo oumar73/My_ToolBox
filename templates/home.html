@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Accueil | Mon IA{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="home-content">
+    <header class="home-intro">
+        <p class="eyebrow">ToolBox</p>
+        <h1>Les outils qu'il vous faut pour écrire, créer et communiquer.</h1>
+        <p class="intro-text">
+            Une suite d'outils intelligents réunis au même endroit pour vous aider à travailler plus efficacement au
+            quotidien.
+        </p>
+    </header>
+
+    <section class="tools-section" aria-labelledby="tools-title">
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">Votre espace de travail</p>
+                <h2 id="tools-title">Découvrez les outils de ToolBox</h2>
+            </div>
+            <p class="tools-count">5 outils</p>
+        </div>
+
+        <div class="tools-grid">
+            <!-- les outils independants : chat et le générateur de contenu -->
+             <!-- chat -->
+            <a class="tool-card tool-card-active" href="{% url 'chat' %}">
+                <span class="tool-number">01</span>
+                <span class="tool-card-content">
+                    <span class="tool-status">Disponible</span>
+                    <strong>Chatbot</strong>
+                    <span>Échangez avec une intelligence artificielle et obtenez de l'aide dans vos projets.</span>
+                </span>
+                <span class="tool-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <!-- générateur de contenu -->
+            <a class="tool-card tool-card-active" href="{% url 'generateur_contenu' %}">
+                <span class="tool-number">02</span>
+                <span class="tool-card-content">
+                    <span class="tool-status">Disponible</span>
+                    <strong>Générateur de contenu</strong>
+                    <span>Créez des textes professionnels adaptés à vos besoins et à votre audience.</span>
+                </span>
+                <span class="tool-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <!-- fin des outils independants -->
+            <div class="tool-card tool-card-soon" aria-label="Éditeur de texte, bientôt disponible">
+                <span class="tool-number">03</span>
+                <span class="tool-card-content">
+                    <span class="tool-status">Bientôt disponible</span>
+                    <strong>Éditeur de texte</strong>
+                    <span>Améliorez vos textes et donnez plus de clarté à vos idées.</span>
+                </span>
+            </div>
+
+            <div class="tool-card tool-card-soon" aria-label="Outil de traduction, bientôt disponible">
+                <span class="tool-number">04</span>
+                <span class="tool-card-content">
+                    <span class="tool-status">Bientôt disponible</span>
+                    <strong>Traduction</strong>
+                    <span>Adaptez vos contenus à une nouvelle langue avec simplicité.</span>
+                </span>
+            </div>
+
+            <div class="tool-card tool-card-soon" aria-label="Outil de paraphrase, bientôt disponible">
+                <span class="tool-number">05</span>
+                <span class="tool-card-content">
+                    <span class="tool-status">Bientôt disponible</span>
+                    <strong>Paraphrase</strong>
+                    <span>Reformulez vos textes tout en conservant leurs idées essentielles.</span>
+                </span>
+            </div>
+        </div>
+    </section>
+</div>
+
+{% endblock %}

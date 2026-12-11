@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mon IA{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+    <main class="app-shell">
+        <button class="responsive-menu-button" type="button" aria-label="Ouvrir le menu"
+            aria-expanded="false">☰</button>
+        <div class="mobile-backdrop" aria-hidden="true"></div>
+
+        <section class="side_barre">
+            <h1 class="brand">ToolBox</h1>
+            <nav aria-label="Navigation principale">
+                <a href="{% url 'home' %}">Accueil</a>
+                <a href="{% url 'chat' %}">Chatbot</a>
+                <a class="nav-disabled" href="{% url 'generateur_contenu' %}" aria-disabled="true">Générateur de contenu</a>
+                <a class="nav-disabled" href="#" aria-disabled="true">Éditeur de texte</a>
+                <a class="nav-disabled" href="#" aria-disabled="true">Traduction</a>
+                <a class="nav-disabled" href="#" aria-disabled="true">Paraphrase</a>
+            </nav>
+            <div class="account-links">
+                {% if user.is_authenticated %}
+                <span class="user-greeting">Bonjour, {{ user.first_name|default:user.username }}</span>
+                <form method="post" action="{% url 'account:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Se déconnecter</button>
+                </form>
+                {% else %}
+                <a href="{% url 'account:login' %}">Se connecter</a>
+                <a href="{% url 'account:signup' %}">S'inscrire</a>
+                {% endif %}
+            </div>
+        </section>
+        <section class="content">
+            {% block content %}
+
+            {% endblock %}
+        </section>
+    </main>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    {% block scripts_js %}{% endblock %}
+</body>
+
+</html>

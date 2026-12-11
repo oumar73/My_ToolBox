@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Connexion | Mon IA{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'account/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <p class="eyebrow">Votre espace IA</p>
+    <h1>Se connecter</h1>
+    <p class="auth-intro">Accédez à vos conversations et à vos outils.</p>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {{ field.errors }}
+        {% endfor %}
+        <button type="submit">Se connecter</button>
+    </form>
+
+    <p class="auth-switch">Pas encore de compte ? <a href="{% url 'account:signup' %}">S'inscrire</a></p>
+</section>
+{% endblock %}

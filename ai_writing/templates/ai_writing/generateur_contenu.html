@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Générateur de contenu | ToolBox{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'ai_writing/css/generateur_contenu.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="writing-page">
+    <header class="writing-header">
+        <p class="writing-eyebrow">AI Writing</p>
+        <h1>Générez un contenu adapté à vos besoins.</h1>
+        <p>Choisissez une catégorie, un type de contenu, un ton et donnez vos instructions.</p>
+        <div class="writing-header-actions">
+            <a class="history-link-button" href="{% url 'historique_generation_content' %}">
+                Voir l'historique de génération
+            </a>
+        </div>
+    </header>
+
+    <div class="writing-layout">
+        <section class="writing-panel" aria-labelledby="generation-form-title">
+            <div class="panel-heading">
+                <p class="panel-kicker">Paramètres</p>
+                <h2 id="generation-form-title">Décrivez votre contenu</h2>
+            </div>
+
+            <form method="post" class="generation-form" id="generation-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+                <div class="form-field">
+                    <label for="category-select">Catégorie</label>
+                    <select class="form-control" name="category" id="category-select">
+                        <option value="">Choisir une catégorie</option>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="content-type-select">Type de contenu</label>
+                    <select class="form-control" name="content_type" id="content-type-select" disabled>
+                        <option value="">Choisir d'abord une catégorie</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="tone-select">Ton</label>
+                    <select class="form-control" name="tone" id="tone-select" disabled>
+                        <option value="">Choisir d'abord une catégorie</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="instructions">Instructions</label>
+                    <textarea class="form-control" name="instructions" id="instructions" rows="7"
+                        placeholder="Décrivez le contenu à générer..."></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="max-words">Nombre maximal de mots</label>
+                    <input class="form-control" type="number" name="max_words" id="max-words" min="50" max="1000"
+                        value="300">
+                </div>
+                <button class="primary-button" id="generate-content-button" type="submit">
+                    Générer le contenu
+                </button>
+            </form>
+        </section>
+
+        <section class="result-panel" aria-labelledby="result-title">
+            <div class="panel-heading result-heading">
+                <div>
+                    <p class="panel-kicker">Résultat</p>
+                    <h2 id="result-title">Votre contenu apparaîtra ici</h2>
+                </div>
+                <span class="result-status result-status--pending" role="status" aria-live="polite">
+                    <span class="result-status-icon" aria-hidden="true">i</span>
+                    <span class="result-status-text">En attente d'une génération</span>
+                </span>
+            </div>
+            <div class="result-output" id="result-output" aria-label="Contenu généré">
+                Le contenu généré par l’IA s’affichera dans cette zone.
+            </div>
+            <div class="result-actions">
+                <button class="secondary-button" id="copy-result-button" type="button" disabled>Copier</button>
+                <button class="secondary-button" id="regenerate-content-button" type="button" disabled>
+                    Régénérer
+                </button>
+                <button class="secondary-button" id="save-generation-button" type="button" disabled>
+                    Sauvegarder
+                </button>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts_js %}
+<script src="{% static 'ai_writing/js/generateur_contenu.js' %}"></script>
+{% endblock %}

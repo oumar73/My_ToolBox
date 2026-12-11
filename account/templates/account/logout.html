@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Déconnexion | Mon IA{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'account/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-card logout-card">
+    <p class="eyebrow">Votre espace IA</p>
+    <h1>Vous êtes déconnecté</h1>
+    <p class="auth-intro">Votre session a bien été fermée.</p>
+    <a class="button-link" href="{% url 'account:login' %}">Se reconnecter</a>
+</section>
+{% endblock %}

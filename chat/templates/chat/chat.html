@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolBox | Assistant</title>
+    <link rel="stylesheet" href="{% static 'chat/css/style.css' %}">
+</head>
+
+<body>
+    <div class="page-frame">
+        <main class="app-shell">
+            <button class="responsive-menu-button" type="button" aria-label="Ouvrir le menu"
+                aria-expanded="false">☰</button>
+            <div class="mobile-backdrop" aria-hidden="true"></div>
+
+            <section class="gauche_historique sidebar" aria-label="Historique des conversations">
+                <header class="gauche_titre_image_ sidebar-header">
+                    <div class="titre_icon">
+                        <img src="{% static 'chat/image/icone.jpeg' %}" alt="Logo de Mon IA" width="50" height="50">
+                        <div>
+                            <h3>ToolBox</h3>
+                            <span class="brand-caption">Assistant personnel</span>
+                        </div>
+                    </div>
+                    <button class="btn_nouvelle_conversation" type="button">＋ Nouvelle conversation</button>
+                    <h3 class="conversation_recente">Conversations récentes</h3>
+                </header>
+
+                <div class="historique conversation-list" aria-live="polite"></div>
+
+                <footer class="parametre_app sidebar-footer">
+                    <div class="mode_sombre">
+                        <p>Mode sombre</p>
+                        <label for="checkbox" class="switch">
+                            <input type="checkbox" id="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <button class="btn_parametre" type="button">⚙ Paramètres</button>
+                    <button class="btn_apropos" type="button">ⓘ À propos</button>
+                </footer>
+            </section>
+
+            <section class="dorite_boite_dialogue_formulaire chat-panel">
+                <header class="droite_titre chat-header">
+                    <div class="status-line"><span class="status-dot"></span> En ligne maintenant</div>
+                    <h1>Comment puis-je vous aider ?</h1>
+                    <p>Posez votre question, je vous accompagne dans vos idées.</p>
+                </header>
+
+                <section class="boite_dialogue message-list" aria-live="polite"></section>
+
+                <form method="post" class="form composer-form">
+                    {% csrf_token %}
+                    <div class="formulaire_ordinateur composer-shell">
+                        <button class="btn_plus" type="button" aria-label="Ajouter un fichier">＋</button>
+                        <textarea name="question" placeholder="Écrivez votre message..." class="input"
+                            autocomplete="off" rows="1"></textarea>
+                        <button type="submit" class="btn_envoyer" aria-label="Envoyer le message">↑</button>
+                    </div>
+                    <small class="composer-hint">Mon IA peut faire des erreurs. Vérifiez les informations
+                        importantes.</small>
+                </form>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            <p></p>
+        </footer>
+    </div>
+
+    <div class="menu_conversations" role="menu">
+        <p class="menu_conversation_elem btn_renommer" role="menuitem">Renommer</p>
+        <p class="menu_conversation_elem btn_epingler" role="menuitem">Épingler</p>
+        <p class="menu_conversation_elem btn_supprimer_conv" role="menuitem">Supprimer</p>
+    </div>
+
+    <input type="file" id="image_input" multiple accept="image/*" hidden>
+    <div class="images_prevue"></div>
+
+    <div class="menu_media" role="menu">
+        <p class="menu_media_elem" role="menuitem">📷 Caméra</p>
+        <p class="menu_media_elem btn_choisir_image" role="menuitem">🖼 Galerie</p>
+        <p class="menu_media_elem" role="menuitem">📄 Fichier</p>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    <script src="{% static 'chat/js/media_menu.js' %}"></script>
+    <script src="{% static 'chat/js/script.js' %}"></script>
+    <script src="{% static 'chat/js/responsive_design.js' %}"></script>
+</body>
+
+</html>
